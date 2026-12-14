@@ -670,6 +670,22 @@ footer .text-\[\#06b6d4\] { color: #38bdf8; }
   border-color: rgba(239,68,68,.35);
   box-shadow: 0 25px 60px rgba(0,0,0,.75);
 }
+.cat-stage {
+  width: min(100%, 14rem);
+  margin: 0 auto .25rem;
+  overflow: hidden;
+}
+.cat-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.3));
+  animation: idleFloat 3.5s ease-in-out infinite;
+}
+@keyframes idleFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
 #age-modal .red-age-badge {
   background: #ef4444;
   box-shadow: 0 10px 24px rgba(239,68,68,.2);
