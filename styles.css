@@ -674,7 +674,7 @@ footer .text-\[\#06b6d4\] { color: #38bdf8; }
   position: relative;
   isolation: isolate;
   width: calc(100% + 3.5rem);
-  height: 15rem;
+  height: 17rem;
   margin: -1.75rem -1.75rem 1rem;
   padding: 1rem 1.75rem .75rem;
   border: 0;
@@ -689,7 +689,7 @@ footer .text-\[\#06b6d4\] { color: #38bdf8; }
 }
 .cat-stage::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   content: "";
   width: 5rem;
   height: 8rem;
@@ -701,9 +701,11 @@ footer .text-\[\#06b6d4\] { color: #38bdf8; }
   animation: ambientMist 3.2s ease-in-out infinite;
 }
 .cat-mascot {
+  position: relative;
+  z-index: 1;
   display: block;
   width: min(100%, 13rem);
-  height: 11rem;
+  height: 10rem;
   filter: drop-shadow(0 14px 22px rgba(0,0,0,.3));
   animation: catIdle 3.5s ease-in-out infinite;
   transition: transform .2s ease;
@@ -711,8 +713,10 @@ footer .text-\[\#06b6d4\] { color: #38bdf8; }
 .cat-stage:hover .cat-mascot { animation-play-state: paused; transform: scale(1.05) rotate(-2deg); }
 .cat-stage:active .cat-mascot { transform: scale(.96); }
 .cat-stage:focus-visible { outline: 2px solid #fca5a5; outline-offset: 5px; border-radius: 1rem; }
-.ready-subtext { display: block; margin-top: .5rem; color: #fca5a5; font-size: .9rem; font-weight: 800; }
+.ready-subtext { position: relative; z-index: 1; display: block; margin-top: .5rem; color: #fca5a5; font-size: .9rem; font-weight: 800; }
 .cat-enter-hint {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   margin-top: .4rem;
