@@ -176,10 +176,11 @@ function setupAgeModal() {
   const confirmed = sessionStorage.getItem("marioVapeAgeConfirmed") === "yes";
   if (confirmed) modal.classList.add("hidden");
 
-  $("#age-confirm-btn").addEventListener("click", () => {
+  const confirmButton = $("#age-confirm-btn");
+  const catButton = $("#cat-enter-btn");
+  const enterSite = () => {
     sessionStorage.setItem("marioVapeAgeConfirmed", "yes");
     const smoke = $("#smoke-overlay");
-    const confirmButton = $("#age-confirm-btn");
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       modal.classList.add("hidden");
@@ -187,13 +188,20 @@ function setupAgeModal() {
     }
 
     confirmButton.disabled = true;
+    catButton.disabled = true;
+    catButton.classList.add("cat-entering");
     smoke.classList.add("active");
     window.setTimeout(() => {
       modal.classList.add("hidden");
       smoke.classList.remove("active");
       confirmButton.disabled = false;
-    }, 900);
-  });
+      catButton.disabled = false;
+      catButton.classList.remove("cat-entering");
+    }, 1350);
+  };
+
+  confirmButton.addEventListener("click", enterSite);
+  catButton.addEventListener("click", enterSite);
 
   $("#age-exit-btn").addEventListener("click", () => {
     $("#age-actions").classList.add("hidden");
