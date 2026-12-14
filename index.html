@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarioVape EG | متجر أجهزة الفيب والسوائل الإلكترونية في مصر</title>
+  <meta name="description" content="معاينة متجر MarioVape EG لأجهزة الفيب والسوائل الإلكترونية." />
+  <meta name="author" content="Marwan Magdy" />
+  <link rel="canonical" href="https://mariomagdy77.github.io/mariovapeeg-site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MarioVape EG" />
+  <meta property="og:url" content="https://mariomagdy77.github.io/mariovapeeg-site/" />
+  <meta property="og:title" content="MarioVape EG | متجر أجهزة الفيب والسوائل الإلكترونية في مصر" />
+  <meta property="og:description" content="معاينة متجر MarioVape EG لأجهزة الفيب والسوائل الإلكترونية." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M22 48c-8 0-12-10-7-16 4-5 10-3 13-1 5-4 15-3 18 3 5 9-2 14-9 14z' fill='%2306b6d4'/%3E%3Ccircle cx='43' cy='18' r='7' fill='%238b5cf6'/%3E%3C/svg%3E" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="glass-canvas-bg text-slate-100 font-sans antialiased selection:bg-[#8b5cf6]/40 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== AMBIENT GLASS BUBBLES LAYER ==================== -->
+  <div id="bubbles-layer" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- ==================== 1. AGE VERIFICATION MODAL ==================== -->
+  <div
+    id="age-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070b14]/90 backdrop-blur-xl transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="age-modal-title"
+  >
+    <div class="glass-panel relative w-full max-w-md rounded-3xl p-7 sm:p-8 text-center overflow-hidden">
+      <!-- Ambient modal glow -->
+      <div class="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-[#8b5cf6]/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -left-20 w-44 h-44 rounded-full bg-[#06b6d4]/20 blur-3xl"></div>
+
+      <div class="relative z-10">
+        <!-- 21+ Badge -->
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] p-[2px] shadow-lg shadow-purple-500/25">
+          <div class="flex h-full w-full items-center justify-center rounded-[14px] bg-[#0f172a]">
+            <span class="text-xl font-black bg-gradient-to-l from-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">21+</span>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold tracking-wider uppercase text-[#06b6d4] mb-1">MarioVape EG</p>
+        <h2 id="age-modal-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+          هل عمرك 21 عاماً أو أكثر؟
+        </h2>
+        <p id="age-modal-desc" class="text-sm text-slate-300 leading-relaxed mb-7">
+          يحتوي هذا الموقع على منتجات تبغ وإلكترونيات مخصصة للبالغين فقط. يرجى تأكيد عمرك للمتابعة.
+        </p>
+
+        <!-- Default Action Buttons -->
+        <div id="age-actions" class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="age-confirm-btn"
+            type="button"
+            class="flex-1 rounded-xl bg-gradient-to-l from-[#8b5cf6] to-[#06b6d4] px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-purple-500/25 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer"
+          >
+            نعم، دخول
+          </button>
+          <button
+            id="age-exit-btn"
+            type="button"
+            class="flex-1 rounded-xl border border-slate-700 bg-slate-800/70 px-6 py-3.5 text-base font-semibold text-slate-300 hover:bg-slate-800 hover:text-white active:scale-[0.98] transition-all cursor-pointer"
+          >
+            خروج
+          </button>
+        </div>
+
+        <!-- Denied / Under-21 View -->
+        <div id="age-denied-box" class="hidden mt-2 rounded-2xl border border-rose-500/30 bg-rose-950/30 p-4 text-center">
+          <p class="text-sm font-semibold text-rose-300 mb-3">
+            نعتذر، الدخول مقتصر على البالغين بعمر 21 عاماً فأكثر فقط.
+          </p>
+          <button
+            id="age-retry-btn"
+            type="button"
+            class="text-xs font-bold text-[#06b6d4] hover:underline cursor-pointer"
+          >
+            العودة للتحقق من العمر
+          </button>
+        </div>
+
+        <p class="mt-6 text-[11px] text-slate-400">
+          تحذير صحي: هذا المنتج يحتوي على النيكوتين وهي مادة تسبب الإدمان.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-30 border-b border-white/15 bg-[#0f172a]/55 backdrop-blur-2xl shadow-lg shadow-slate-950/30">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-18 py-3.5">
+      <!-- Store Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] shadow-md shadow-purple-500/30 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.84-1.02A4.5 4.5 0 0117.5 19h-11z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v4m0-4l-1.5 1.5M12 11l1.5 1.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-lg sm:text-xl font-black tracking-tight text-white">
+            MarioVape <span class="bg-gradient-to-l from-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">EG</span>
+          </span>
+          <span class="block text-[11px] text-slate-400 -mt-1">عالم الفيب الأصلي في مصر</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300" aria-label="التنقل الرئيسي">
+        <a href="#hero" class="nav-link hover:text-[#06b6d4] transition-colors">الرئيسية</a>
+        <a href="#catalog" data-nav-filter="pods" class="nav-link hover:text-[#06b6d4] transition-colors">الأجهزة</a>
+        <a href="#catalog" data-nav-filter="liquids" class="nav-link hover:text-[#06b6d4] transition-colors">السوائل</a>
+        <a href="#contact" class="nav-link hover:text-[#06b6d4] transition-colors">تواصل معنا</a>
+      </nav>
+
+      <!-- Header Actions: Cart + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="header-cart-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-xl border border-purple-500/40 bg-slate-800/80 px-3.5 py-2 text-sm font-bold text-white hover:border-[#06b6d4] hover:bg-slate-800 transition-all cursor-pointer"
+          aria-label="فتح سلة الطلبات"
+        >
+          <svg class="w-5 h-5 text-[#06b6d4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+          </svg>
+          <span class="hidden sm:inline">سلة الطلب</span>
+          <span
+            id="cart-count-header"
+            class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-l from-[#8b5cf6] to-[#06b6d4] px-1.5 text-xs font-extrabold text-white"
+          >0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800/70 p-2 text-slate-300 hover:text-white cursor-pointer"
+          aria-label="القائمة"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0f172a]/95 px-4 py-4">
+      <nav class="flex flex-col gap-3 text-sm font-semibold text-slate-200">
+        <a href="#hero" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">الرئيسية</a>
+        <a href="#catalog" data-nav-filter="pods" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">الأجهزة</a>
+        <a href="#catalog" data-nav-filter="liquids" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">السوائل</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ==================== 3. HERO SECTION ==================== -->
+    <section id="hero" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+      <!-- Ambient Neon Orbs & 3D Glass Bubbles -->
+      <div class="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#8b5cf6]/25 blur-[110px]"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-[#06b6d4]/20 blur-[110px]"></div>
+      <div class="hero-bubble-orb pointer-events-none hidden md:block absolute top-14 right-12 h-28 w-28 opacity-75"></div>
+      <div class="hero-bubble-orb pointer-events-none hidden md:block absolute bottom-20 left-14 h-36 w-36 opacity-70" style="animation-delay: -2.5s"></div>
+      <div class="hero-bubble-orb pointer-events-none hidden lg:block absolute top-44 left-24 h-16 w-16 opacity-65" style="animation-delay: -4s"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel mx-auto max-w-3xl rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 text-center">
+          <!-- Pill Badge -->
+          <div class="glass-pill mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-[#06b6d4]">
+            <span class="h-2 w-2 rounded-full bg-[#06b6d4] animate-pulse"></span>
+            منتجات أصلية 100% • توصيل سريع لجميع محافظات مصر
+          </div>
+
+          <!-- Catchy Arabic Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] tracking-tight text-white mb-6">
+            أحدث أجهزة الفيب والنكهات العالمية مع
+            <span class="bg-gradient-to-l from-[#06b6d4] via-[#a78bfa] to-[#8b5cf6] bg-clip-text text-transparent">
+              MarioVape EG
+            </span>
+          </h1>
+
+          <p class="mx-auto max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed mb-9">
+            اكتشف تشكيلتنا المختارة من أجهزة البود الذكية، السوائل الإلكترونية الفاخرة، والديسبوزابل بنكهات غنية — اختر منتجاتك وأرسل طلبك فوراً عبر واتساب بضغطة زر.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#catalog"
+              id="hero-browse-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#8b5cf6] to-[#06b6d4] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-purple-500/25 hover:shadow-cyan-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            >
+              <span>تصفح المنتجات</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="hero-open-cart-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-800/60 px-8 py-4 text-base font-bold text-slate-200 hover:border-[#8b5cf6] hover:text-white transition-all cursor-pointer"
+            >
+              <span>عرض سلة الطلبات</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Value Highlights -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="text-lg font-extrabold text-[#06b6d4]">ضمان الأصالة</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">أجهزة وسوائل مختومة بأكواد التحقق الرسمية</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="text-lg font-extrabold text-[#8b5cf6]">شحن سريع</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">توصيل خلال 24 ساعة في القاهرة والجيزة</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="text-lg font-extrabold text-white">طلب واتساب فوري</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">تأكيد سريع بدون تسجيل حساب أو خطوات معقدة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE PRODUCT CATALOG ==================== -->
+    <section id="catalog" class="py-14 sm:py-20 border-t border-white/10 bg-slate-950/20 backdrop-blur-[2px]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#06b6d4]">تشكيلة MarioVape EG</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">كتالوج المنتجات المميزة</h2>
+          </div>
+          <p id="catalog-count" class="text-sm font-semibold text-slate-400">عرض 6 منتجات</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div
+          id="category-tabs"
+          class="flex flex-wrap items-center gap-2.5 mb-10"
+          role="tablist"
+          aria-label="تصنيفات المنتجات"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-category="all"
+            class="filter-tab active-tab rounded-xl px-5 py-2.5 text-sm font-bold transition-all cursor-pointer"
+          >
+            الكل
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="pods"
+            class="filter-tab rounded-xl px-5 py-2.5 text-sm font-bold transition-all cursor-pointer"
+          >
+            أجهزة بود
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="liquids"
+            class="filter-tab rounded-xl px-5 py-2.5 text-sm font-bold transition-all cursor-pointer"
+          >
+            سوائل إلكترونية
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="disposables"
+            class="filter-tab rounded-xl px-5 py-2.5 text-sm font-bold transition-all cursor-pointer"
+          >
+            ديسبوزابل
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Products rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & STORE INFO SECTION ==================== -->
+    <section id="contact" class="py-14 sm:py-20 border-t border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <span class="text-xs font-bold text-[#8b5cf6]">خدمة العملاء والطلبات</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 mb-3">تواصل معنا في أي وقت</h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                هل تحتاج مساعدة في اختيار جهاز البود المناسب أو تركيز النيكوتين الملائم لك؟ فريق <span class="text-[#06b6d4] font-bold">MarioVape EG</span> جاهز للرد على استفساراتك وتوصيل طلبك لباب البيت.
+              </p>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <span class="rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-slate-200">
+                  📍 القاهرة والجيزة — شحن لكل المحافظات
+                </span>
+                <span class="rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-slate-200">
+                  🕒 يومياً من 12 ظهراً حتى 12 منتصف الليل
+                </span>
+                <span
+                  dir="ltr"
+                  class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 font-bold text-[#06b6d4]"
+                >
+                  معاينة المتجر
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 lg:justify-end">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-4 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.03 2a9.97 9.97 0 00-8.65 14.94L2 22l5.2-1.36A9.98 9.98 0 1012.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.12.08.7-.17 1.4z" />
+                </svg>
+                <span>واتساب غير متاح في المعاينة</span>
+              </button>
+              <button
+                type="button"
+                id="contact-open-cart-btn"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#06b6d4]/40 bg-[#06b6d4]/10 px-6 py-4 text-base font-bold text-[#06b6d4] hover:bg-[#06b6d4]/20 transition-all cursor-pointer"
+              >
+                <span>مراجعة سلة الطلب</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER & HEALTH DISCLAIMER ==================== -->
+  <footer class="relative z-10 border-t border-white/15 bg-[#090e1a]/75 backdrop-blur-xl pt-10 pb-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Health Warning Disclaimer -->
+      <div class="mb-8 rounded-2xl border border-amber-500/40 bg-amber-950/25 px-5 py-4 text-center">
+        <p class="text-sm sm:text-base font-bold text-amber-300">
+          ⚠️ تحذير صحي: هذا المنتج يحتوي على النيكوتين وهي مادة تسبب الإدمان.
+        </p>
+        <p class="mt-1 text-xs text-amber-200/75">
+          البيع والاستخدام مقتصر على البالغين بعمر 21 عاماً فأكثر فقط.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 pt-8">
+        <div class="text-center sm:text-right">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+            <span class="text-lg font-black text-white">MarioVape <span class="text-[#06b6d4]">EG</span></span>
+            <a href="https://mariomagdy77.github.io/mariovapeeg-site/" dir="ltr" class="text-xs font-bold text-[#06b6d4] hover:underline">معاينة المتجر</a>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">© 2026 MarioVape EG — نسخة معاينة، الطلبات غير متاحة.</p>
+          <p dir="ltr" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-300">
+            Developed By <span class="bg-gradient-to-r from-[#8b5cf6] to-[#06b6d4] bg-clip-text font-extrabold text-transparent">Marwan Magdy</span>
+          </p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-3" aria-label="روابط التواصل الاجتماعي">
+          <a href="#contact" aria-label="إنستغرام" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:border-[#8b5cf6] hover:text-[#8b5cf6] transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="فيسبوك" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:border-[#06b6d4] hover:text-[#06b6d4] transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 9H16V6h-2.5C11.6 6 10 7.6 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.3.2-.5.5-.5z" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="تيك توك" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:border-[#8b5cf6] hover:text-[#8b5cf6] transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING CART BUTTON ==================== -->
+  <button
+    id="floating-cart-btn"
+    type="button"
+    class="fixed bottom-5 left-5 z-30 flex items-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#8b5cf6] to-[#06b6d4] px-4 py-3.5 text-white shadow-2xl shadow-purple-500/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+    aria-label="فتح سلة الطلب السريع"
+  >
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+    </svg>
+    <span class="text-sm font-extrabold hidden sm:inline">سلة الطلب</span>
+    <span
+      id="cart-count-floating"
+      class="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#0f172a] px-1.5 text-xs font-black text-[#06b6d4]"
+    >0</span>
+  </button>
+
+  <!-- ==================== 5. QUICK ORDER DRAWER / CART ==================== -->
+  <div
+    id="cart-backdrop"
+    class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm transition-opacity duration-300 opacity-0"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    class="glass-panel fixed top-0 left-0 z-50 flex h-full w-full max-w-md flex-col border-r border-white/20 transform -translate-x-full transition-transform duration-300 ease-out"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+      <div class="flex items-center gap-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#06b6d4]"></span>
+        <h2 id="cart-drawer-title" class="text-lg font-extrabold text-white">سلة الطلب السريع</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="rounded-xl border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:text-white cursor-pointer"
+        aria-label="إغلاق السلة"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body: Cart Items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+
+    <!-- Drawer Footer: Summary + WhatsApp Checkout -->
+    <div id="cart-footer" class="border-t border-white/15 bg-slate-950/45 backdrop-blur-xl px-6 py-5 space-y-4">
+      <!-- Optional customer note -->
+      <div>
+        <label for="customer-note" class="block text-xs font-semibold text-slate-400 mb-1.5">
+          ملاحظة أو عنوان التوصيل (اختياري)
+        </label>
+        <input
+          id="customer-note"
+          type="text"
+          placeholder="مثال: مدينة نصر، القاهرة — توصيل مسائي"
+          class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#06b6d4] focus:outline-none"
+        />
+      </div>
+
+      <div class="flex items-center justify-between text-base">
+        <span class="font-bold text-slate-300">الإجمالي:</span>
+        <span id="cart-total" class="text-xl font-black bg-gradient-to-l from-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">
+          0 ج.م
+        </span>
+      </div>
+
+      <button
+        id="whatsapp-order-btn"
+        type="button"
+        disabled
+        aria-disabled="true"
+        class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 px-6 py-3.5 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all pointer-events-none opacity-50"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.03 2a9.97 9.97 0 00-8.65 14.94L2 22l5.2-1.36A9.98 9.98 0 1012.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.12.08.7-.17 1.4z" />
+        </svg>
+        <span>اطلب عبر واتساب</span>
+      </button>
+
+      <button
+        id="clear-cart-btn"
+        type="button"
+        class="hidden w-full text-center text-xs font-semibold text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+      >
+        إفراغ السلة
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 rounded-2xl border border-cyan-500/40 bg-slate-900/95 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-cyan-500/15 backdrop-blur-md transition-all duration-300"
+  ></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
