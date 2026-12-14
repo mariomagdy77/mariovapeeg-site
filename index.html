@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarioVape EG | متجر أجهزة الفيب والسوائل الإلكترونية في مصر</title>
-  <meta name="description" content="معاينة متجر MarioVape EG لأجهزة الفيب والسوائل الإلكترونية." />
+  <title>MarioVape EG | عالم الفيب الأصلي في الإسكندرية</title>
+  <meta name="description" content="تصفح تشكيلة MarioVape EG من أجهزة الفيب والسوائل الإلكترونية في الإسكندرية." />
   <meta name="author" content="Marwan Magdy" />
   <link rel="canonical" href="https://mariomagdy77.github.io/mariovapeeg-site/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MarioVape EG" />
   <meta property="og:url" content="https://mariomagdy77.github.io/mariovapeeg-site/" />
-  <meta property="og:title" content="MarioVape EG | متجر أجهزة الفيب والسوائل الإلكترونية في مصر" />
-  <meta property="og:description" content="معاينة متجر MarioVape EG لأجهزة الفيب والسوائل الإلكترونية." />
+  <meta property="og:title" content="MarioVape EG | عالم الفيب الأصلي في الإسكندرية" />
+  <meta property="og:description" content="تصفح تشكيلة MarioVape EG من أجهزة الفيب والسوائل الإلكترونية في الإسكندرية." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M22 48c-8 0-12-10-7-16 4-5 10-3 13-1 5-4 15-3 18 3 5 9-2 14-9 14z' fill='%2306b6d4'/%3E%3Ccircle cx='43' cy='18' r='7' fill='%238b5cf6'/%3E%3C/svg%3E" />
 
   <!-- Custom Styles -->
@@ -30,17 +30,23 @@
     aria-modal="true"
     aria-labelledby="age-modal-title"
   >
-    <div class="glass-panel relative w-full max-w-md rounded-3xl p-7 sm:p-8 text-center overflow-hidden">
+    <div class="glass-panel red-gate-panel relative w-full max-w-md rounded-3xl p-7 sm:p-8 text-center overflow-hidden">
       <!-- Ambient modal glow -->
       <div class="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-[#8b5cf6]/25 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-20 -left-20 w-44 h-44 rounded-full bg-[#06b6d4]/20 blur-3xl"></div>
 
       <div class="relative z-10">
         <!-- 21+ Badge -->
-        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] p-[2px] shadow-lg shadow-purple-500/25">
+        <div class="red-age-badge mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] p-[2px] shadow-lg shadow-purple-500/25">
           <div class="flex h-full w-full items-center justify-center rounded-[14px] bg-[#0f172a]">
             <span class="text-xl font-black bg-gradient-to-l from-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">21+</span>
           </div>
+        </div>
+
+        <div id="smoke-overlay" class="smoke-overlay" aria-hidden="true">
+          <span class="smoke-puff smoke-puff-one"></span>
+          <span class="smoke-puff smoke-puff-two"></span>
+          <span class="smoke-puff smoke-puff-three"></span>
         </div>
 
         <p class="text-xs font-bold tracking-wider uppercase text-[#06b6d4] mb-1">MarioVape EG</p>
@@ -105,7 +111,7 @@
           <span class="block text-lg sm:text-xl font-black tracking-tight text-white">
             MarioVape <span class="bg-gradient-to-l from-[#06b6d4] to-[#8b5cf6] bg-clip-text text-transparent">EG</span>
           </span>
-          <span class="block text-[11px] text-slate-400 -mt-1">عالم الفيب الأصلي في مصر</span>
+          <span class="block text-[11px] text-slate-400 -mt-1">عالم الفيب الأصلي في الإسكندرية</span>
         </div>
       </a>
 
@@ -114,6 +120,7 @@
         <a href="#hero" class="nav-link hover:text-[#06b6d4] transition-colors">الرئيسية</a>
         <a href="#catalog" data-nav-filter="pods" class="nav-link hover:text-[#06b6d4] transition-colors">الأجهزة</a>
         <a href="#catalog" data-nav-filter="liquids" class="nav-link hover:text-[#06b6d4] transition-colors">السوائل</a>
+        <a href="#offers" class="nav-link hover:text-[#06b6d4] transition-colors">العروض</a>
         <a href="#contact" class="nav-link hover:text-[#06b6d4] transition-colors">تواصل معنا</a>
       </nav>
 
@@ -156,6 +163,7 @@
         <a href="#hero" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">الرئيسية</a>
         <a href="#catalog" data-nav-filter="pods" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">الأجهزة</a>
         <a href="#catalog" data-nav-filter="liquids" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">السوائل</a>
+        <a href="#offers" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">العروض</a>
         <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800">تواصل معنا</a>
       </nav>
     </div>
@@ -176,7 +184,7 @@
           <!-- Pill Badge -->
           <div class="glass-pill mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-[#06b6d4]">
             <span class="h-2 w-2 rounded-full bg-[#06b6d4] animate-pulse"></span>
-            منتجات أصلية 100% • توصيل سريع لجميع محافظات مصر
+            تشكيلة MarioVape EG • الإسكندرية
           </div>
 
           <!-- Catchy Arabic Headline -->
@@ -188,7 +196,7 @@
           </h1>
 
           <p class="mx-auto max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed mb-9">
-            اكتشف تشكيلتنا المختارة من أجهزة البود الذكية، السوائل الإلكترونية الفاخرة، والديسبوزابل بنكهات غنية — اختر منتجاتك وأرسل طلبك فوراً عبر واتساب بضغطة زر.
+            اكتشف تشكيلتنا من أجهزة البود والسوائل الإلكترونية والديسبوزابل. تصفح المنتجات وأضف اختياراتك إلى السلة.
           </p>
 
           <!-- CTAs -->
@@ -220,14 +228,23 @@
             <p class="text-xs sm:text-sm text-slate-300 mt-1">أجهزة وسوائل مختومة بأكواد التحقق الرسمية</p>
           </div>
           <div class="glass-card rounded-2xl p-5 text-center">
-            <p class="text-lg font-extrabold text-[#8b5cf6]">شحن سريع</p>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">توصيل خلال 24 ساعة في القاهرة والجيزة</p>
+            <p class="text-lg font-extrabold text-[#8b5cf6]">في الإسكندرية</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">متجر MarioVape EG في الإسكندرية</p>
           </div>
           <div class="glass-card rounded-2xl p-5 text-center">
-            <p class="text-lg font-extrabold text-white">طلب واتساب فوري</p>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">تأكيد سريع بدون تسجيل حساب أو خطوات معقدة</p>
+            <p class="text-lg font-extrabold text-white">تصفح سهل</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">اختر المنتجات وراجع سلتك بسهولة</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="offers" class="offer-section">
+      <div class="offer-teaser">
+        <span class="soon-pill">قريباً</span>
+        <h2>عروض MarioVape EG</h2>
+        <p>ترقبوا عروضنا القادمة. سيتم الإعلان عن التفاصيل هنا.</p>
+        <button type="button" class="soon-btn" disabled>العرض قريباً</button>
       </div>
     </section>
 
@@ -304,11 +321,11 @@
               <span class="text-xs font-bold text-[#8b5cf6]">خدمة العملاء والطلبات</span>
               <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 mb-3">تواصل معنا في أي وقت</h2>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                هل تحتاج مساعدة في اختيار جهاز البود المناسب أو تركيز النيكوتين الملائم لك؟ فريق <span class="text-[#06b6d4] font-bold">MarioVape EG</span> جاهز للرد على استفساراتك وتوصيل طلبك لباب البيت.
+                هذه نسخة معاينة للكتالوج. قنوات التواصل والطلب قيد الإعداد، ويمكنك حالياً تصفح المنتجات ومراجعة السلة.
               </p>
               <div class="flex flex-wrap gap-3 text-sm">
                 <span class="rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-slate-200">
-                  📍 القاهرة والجيزة — شحن لكل المحافظات
+                  📍 الإسكندرية
                 </span>
                 <span class="rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-slate-200">
                   🕒 يومياً من 12 ظهراً حتى 12 منتصف الليل

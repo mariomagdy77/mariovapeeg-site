@@ -178,7 +178,21 @@ function setupAgeModal() {
 
   $("#age-confirm-btn").addEventListener("click", () => {
     sessionStorage.setItem("marioVapeAgeConfirmed", "yes");
-    modal.classList.add("hidden");
+    const smoke = $("#smoke-overlay");
+    const confirmButton = $("#age-confirm-btn");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      modal.classList.add("hidden");
+      return;
+    }
+
+    confirmButton.disabled = true;
+    smoke.classList.add("active");
+    window.setTimeout(() => {
+      modal.classList.add("hidden");
+      smoke.classList.remove("active");
+      confirmButton.disabled = false;
+    }, 900);
   });
 
   $("#age-exit-btn").addEventListener("click", () => {
